@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Citrofrut — Órdenes de Servicio (Huerta El Águila)</title>
+  <style>
+    :root {
+      --green: #1F4E3D;
+      --green-dark: #16392c;
+      --green-soft: #e6f0ec;
+      --slate: #334155;
+      --slate-light: #64748b;
+      --bg: #F4F6F5;
+      --card: #FFFFFF;
+      --border: #d5ddd9;
+      --danger: #b91c1c;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 78, 61, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.4;
+    }
+
+    body { padding-bottom: 84px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.15; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: #d1e7dd; }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: #e2ede8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #edf1ef;
+    }
+
+    .card-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--green); }
+    .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--slate-light); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--slate);
+      margin-bottom: 5px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5d1;
+      background: #fff;
+      font-size: 14px;
+      color: var(--slate);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(31, 78, 61, 0.14);
+    }
+
+    .input[readonly] { background: #f1f5f3; color: #475569; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-secondary { background: var(--green-soft); color: var(--green); border-color: #b7d3c6; }
+    .btn-slate { background: var(--slate); color: #fff; }
+    .btn-outline { background: #fff; color: var(--slate); border-color: #cbd5d1; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .pill {
+      border: 1px solid #cbd5d1;
+      background: #fff;
+      color: var(--slate);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .orders-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .order-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .order-card:hover { border-color: var(--green); }
+
+    .order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .folio-tag { font-size: 16px; font-weight: 800; color: var(--green); }
+    .serie-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px; }
+    .serie-D { background: var(--green-soft); color: var(--green); }
+    .serie-F { background: var(--warn-soft); color: var(--warn); }
+
+    .status-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .st-abierta { background: #f1f5f9; color: #334155; }
+    .st-espera { background: #f3e8ff; color: #6b21a8; }
+    .st-ejecucion { background: var(--info-soft); color: var(--info); }
+    .st-refaccion { background: var(--warn-soft); color: var(--warn); }
+    .st-terminada { background: var(--ok-soft); color: var(--ok); }
+
+    .order-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #f8faf9;
+      border: 1px solid #e6ece9;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .order-meta span { color: var(--slate-light); display: block; font-size: 10px; text-transform: uppercase; font-weight: 700; }
+    .order-meta strong { color: var(--slate); font-weight: 700; }
+
+    .order-desc { font-size: 13px; color: var(--slate); margin: 0; }
+    .order-obs {
+      font-size: 12px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-left: 3px solid var(--green);
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+
+    .order-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--slate-light);
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+    .bottom-nav-inner { width: 100%; max-width: 1024px; display: flex; }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-light);
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--green); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; width: 100%; max-width: 820px; border-radius: 16px; overflow: hidden; margin: 12px 0; }
+    .modal-head { background: var(--green); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-head p { margin: 2px 0 0; font-size: 12px; color: #d1e7dd; }
+    .modal-close { background: rgba(255,255,255,0.16); border: none; color: #fff; width: 34px; height: 34px; border-radius: 8px; font-size: 20px; cursor: pointer; }
+    .modal-body { padding: 16px; max-height: 78vh; overflow-y: auto; }
+
+    .ts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 640px) { .ts-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ts-item { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 6px 8px; border: 1px solid #d5ddd9; border-radius: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-box { border: 1px solid var(--border); background: #f8faf9; border-radius: 12px; padding: 12px; transition: border-color .15s, background .15s, transform .1s; }
+    .kpi-box.clickable { cursor: pointer; }
+    .kpi-box.clickable:hover { border-color: var(--green); background: #edf5f1; }
+    .kpi-box.clickable.active { border-color: var(--green); background: var(--green-soft); box-shadow: 0 0 0 2px rgba(31,78,61,0.16); }
+    .kpi-box .kpi-label { font-size: 11px; color: var(--slate-light); font-weight: 700; text-transform: uppercase; }
+    .kpi-box .kpi-val { font-size: 22px; font-weight: 800; color: var(--green); margin-top: 3px; }
+    .kpi-hint { font-size: 10px; color: var(--slate-light); margin-top: 2px; font-weight: 600; }
+
+    .compact-table-wrap { overflow-x: auto; }
+    .compact-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .compact-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; color: var(--slate-light); padding: 8px 10px; border-bottom: 1px solid var(--border); background: #f8faf9; white-space: nowrap; }
+    .compact-table td { padding: 8px 10px; border-bottom: 1px solid #edf1ef; vertical-align: middle; }
+    .compact-table tr:hover td { background: #f4f8f6; }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--green-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.error { background: var(--danger); }
+    .toast.show { display: block; }
+
+    .os-sheet { background: #fff; color: #000; border: 1.5px solid #000; font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; line-height: 1.22; }
+    .os-table { width: 100%; border-collapse: collapse; }
+    .os-cell { border: 1px solid #000; padding: 3px 5px; vertical-align: top; }
+    .os-box { display: inline-block; width: 11px; height: 11px; border: 1px solid #000; text-align: center; line-height: 10px; font-size: 8.5px; font-weight: bold; margin-right: 3px; }
+
+    @media print {
+      @page { size: letter portrait; margin: 7mm; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      .no-print { display: none !important; }
+      #print-modal { position: static !important; display: block !important; background: transparent !important; padding: 0 !important; }
+      #print-modal .modal-card { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; }
+      #print-modal .modal-body { padding: 0 !important; max-height: none !important; }
+      .os-sheet { font-size: 9px !important; page-break-inside: avoid; }
+    }
+
+    .hidden { display: none !important; }
+
+    #auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, var(--green) 0%, #0f2920 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .auth-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .auth-brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .auth-brand h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--green); line-height: 1.15; }
+    .auth-brand p { margin: 2px 0 0; font-size: 12px; color: var(--slate-light); }
+    .user-session-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .user-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="auth-screen" class="no-print">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2>Citrofrut — Órdenes de Servicio</h2>
+          <p>Huerta El Águila (TAM) • Inicio de sesión</p>
+        </div>
+      </div>
+
+      <form id="form-start-login" class="grid">
+        <div class="field">
+          <label for="start-user">Usuario</label>
+          <input id="start-user" class="input" type="text" required autocomplete="username" placeholder="Ingresa tu usuario" />
+        </div>
+        <div class="field">
+          <label for="start-pass">Contraseña</label>
+          <input id="start-pass" class="input" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="start-login-error" class="hidden" style="color:var(--danger); font-size:12px; font-weight:700;">Usuario o contraseña incorrectos.</div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Ingresar a la aplicación</button>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Citrofrut — Órdenes de Servicio</h1>
+          <p>Huerta El Águila (TAM) • Control Digital (D-) y Físico (F-)</p>
+        </div>
+      </div>
+
+      <div class="user-session-bar">
+        <span id="session-user-pill" class="user-pill">Sesión</span>
+        <button id="btn-top-logout" class="role-btn" type="button" style="background:rgba(255,255,255,0.18); color:#fff;">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast no-print"></div>
+
+  <main class="container no-print">
+    <section id="sec-consultar" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Consultar Órdenes de Servicio</h2>
+            <p class="card-sub">Busca por folio exacto (D- o F-) o filtra el tablero según tu rol.</p>
+          </div>
+          <span id="consultar-role-pill" class="serie-badge serie-D">Vista: Usuario</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="search-q" id="search-label">Folio exacto de Orden de Servicio (D- o F-)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="search-q" class="input" type="text" placeholder="Ej. D-00001 o F-00001" style="flex:1;" />
+              <button id="btn-search-folio" class="btn btn-primary" type="button">Consultar</button>
+            </div>
+          </div>
+          <div class="field hidden" id="admin-status-filter-wrap">
+            <label for="filter-status">Filtrar por estatus</label>
+            <select id="filter-status" class="select">
+              <option value="">Todos los estatus</option>
+              <option value="Abierta">Abierta</option>
+              <option value="En espera">En espera</option>
+              <option value="Ejecutándose">Ejecutándose</option>
+              <option value="En espera de refacción">En espera de refacción</option>
+              <option value="Terminada">Terminada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills hidden" id="serie-pills">
+          <button type="button" class="pill active" data-serie="">Todas las series</button>
+          <button type="button" class="pill" data-serie="D">Digitales (D-)</button>
+          <button type="button" class="pill" data-serie="F">Físicas (F-)</button>
+        </div>
+      </div>
+
+      <div id="orders-list" class="orders-grid"></div>
+    </section>
+
+    <section id="sec-nueva" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="new-form-title">Nueva Orden de Servicio Digital</h2>
+            <p class="card-sub" id="new-form-sub">Captura tu orden para ser atendida; se asignará folio digital automáticamente.</p>
+          </div>
+          <div class="serie-badge serie-D" id="new-next-folio" style="font-size:13px; padding:6px 10px;">Próximo: D-00003</div>
+        </div>
+
+        <form id="form-new-os" class="grid">
+          <div id="new-serie-wrap" class="field hidden">
+            <label for="new-serie">Tipo de Folio (Serie)</label>
+            <select id="new-serie" class="select">
+              <option value="D">Digital (D-XXXXX)</option>
+              <option value="F">Física (F-XXXXX)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="field"><label for="new-tipo-orden">Tipo de orden *</label><select id="new-tipo-orden" class="select" required></select></div>
+            <div class="field"><label for="new-zona">Zona</label><input id="new-zona" class="input" type="text" value="TAM" /></div>
+            <div class="field"><label for="new-huerta">Huerta</label><input id="new-huerta" class="input" type="text" value="El Águila" readonly /></div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field"><label for="new-area-mant">Área de Mantenimiento *</label><select id="new-area-mant" class="select" required></select></div>
+            <div class="field"><label for="new-area-op">Área Operativa *</label><select id="new-area-op" class="select" required></select></div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="field"><label for="new-tipo-equipo">Tipo de equipo *</label><select id="new-tipo-equipo" class="select" required></select></div>
+            <div id="new-equipo-otro-wrap" class="field hidden"><label for="new-equipo-otro">Especificar equipo (Otro) *</label><input id="new-equipo-otro" class="input" type="text" placeholder="Escribe el tipo de equipo..." /></div>
+            <div class="field"><label for="new-clave-equipo">Clave de equipo *</label><input id="new-clave-equipo" class="input" type="text" required placeholder="Ej. MT019, TT019, MT036" style="text-transform:uppercase; font-weight:700;" /></div>
+            <div class="field"><label for="new-horometro">Horómetro / Odómetro</label><input id="new-horometro" class="input" type="text" placeholder="Ej. 2240" /></div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="field"><label for="new-operador">Operador / Solicitante *</label><input id="new-operador" class="input" type="text" required placeholder="Nombre completo" /></div>
+            <div class="field"><label for="new-fecha-ent">Fecha de entrada *</label><input id="new-fecha-ent" class="input" type="date" required /></div>
+            <div class="field"><label for="new-hora-ent">Hora de entrada *</label><input id="new-hora-ent" class="input" type="time" required /></div>
+          </div>
+
+          <div class="field">
+            <label for="new-motivo">Motivo del servicio / Falla reportada *</label>
+            <textarea id="new-motivo" class="textarea" rows="3" required placeholder="Describe brevemente la falla o el servicio requerido..."></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+            <button type="submit" class="btn btn-primary" style="flex:1; min-width:200px;">Registrar Orden de Servicio</button>
+            <button type="button" id="btn-clear-new" class="btn btn-outline">Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="sec-gestion" class="section">
+      <div class="kpi-grid">
+        <div class="kpi-box clickable" data-kpi="all" id="kpi-card-all"><div class="kpi-label">Total OS</div><div id="kpi-total" class="kpi-val">0</div><div class="kpi-hint">Clic para ver listado</div></div>
+        <div class="kpi-box clickable" data-kpi="D" id="kpi-card-D"><div class="kpi-label">Digitales (D-)</div><div id="kpi-d" class="kpi-val">0</div><div class="kpi-hint">Clic para ver listado</div></div>
+        <div class="kpi-box clickable" data-kpi="F" id="kpi-card-F"><div class="kpi-label">Físicas (F-)</div><div id="kpi-f" class="kpi-val">0</div><div class="kpi-hint">Clic para ver listado</div></div>
+        <div class="kpi-box clickable" data-kpi="term" id="kpi-card-term"><div class="kpi-label">Terminadas</div><div id="kpi-term" class="kpi-val">0</div><div class="kpi-hint">Clic para ver listado</div></div>
+      </div>
+
+      <div id="kpi-list-card" class="card hidden">
+        <div class="card-header">
+          <div><h2 class="card-title" id="kpi-list-title">Listado de Órdenes</h2><p class="card-sub">Selecciona una orden para editarla o imprimirla.</p></div>
+          <button id="btn-close-kpi-list" class="btn btn-outline btn-sm" type="button">Ocultar lista</button>
+        </div>
+        <div class="compact-table-wrap">
+          <table class="compact-table">
+            <thead><tr><th>Folio</th><th>Estatus</th><th>Equipo / Clave</th><th>Área Mant.</th><th>Técnico</th><th>Fecha</th><th>Acción</th></tr></thead>
+            <tbody id="kpi-list-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Archivo de Gestión de Mantenimiento</h2><p class="card-sub">Abre tu libro maestro en OneDrive / SharePoint / Google Sheets o exporta CSV con separador <strong>;</strong>.</p></div></div>
+        <div class="field">
+          <label for="cfg-file-url">Enlace del Archivo de Gestión (URL)</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="cfg-file-url" class="input" type="url" placeholder="https://..." style="flex:1; min-width:220px;" />
+            <button id="btn-save-url" class="btn btn-secondary" type="button">Guardar enlace</button>
+            <button id="btn-open-file" class="btn btn-primary" type="button">Abrir Archivo de Gestión</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="cfg-sync-url">Puente Automático en la Nube (Google Apps Script Web App URL)</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="cfg-sync-url" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:240px;" />
+            <button id="btn-save-sync-url" class="btn btn-secondary" type="button">Guardar puente</button>
+            <button id="btn-sync-now" class="btn btn-primary" type="button">Sincronizar ahora</button>
+          </div>
+          <small id="sync-queue-status" style="display:block; margin-top:6px; color:var(--slate-light); font-weight:700;">Pendientes por enviar: 0 • Última sync: nunca</small>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:14px;">
+          <button id="btn-export-csv" class="btn btn-slate" type="button">Exportar Excel (CSV ;)</button>
+          <button id="btn-reset-demo" class="btn btn-outline" type="button">Restaurar ejemplos</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Sincronización de Último Folio (Anti-duplicados)</h2><p class="card-sub">Ajusta el último folio registrado en tu base de Excel para que las series D- y F- no se repitan.</p></div></div>
+        <div class="grid grid-2">
+          <div class="field"><label for="sync-last-d">Último folio Digital (D-)</label><input id="sync-last-d" class="input" type="number" min="0" /><small id="sync-info-d" style="color:var(--green); font-weight:700; font-size:12px;"></small></div>
+          <div class="field"><label for="sync-last-f">Último folio Físico (F-)</label><input id="sync-last-f" class="input" type="number" min="0" /><small id="sync-info-f" style="color:var(--warn); font-weight:700; font-size:12px;"></small></div>
+        </div>
+        <div style="margin-top:12px;"><button id="btn-sync-folios" class="btn btn-primary" type="button">Guardar Folios Sincronizados</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Usuarios, Contraseñas y Roles</h2><p class="card-sub">Formato: <strong>usuario:contraseña:rol</strong> (uno por línea). Roles: <strong>admin</strong> o <strong>usuario</strong>.</p></div></div>
+        <div class="field"><label for="cfg-users-list">Cuentas autorizadas</label><textarea id="cfg-users-list" class="textarea" rows="4"></textarea></div>
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btn-save-users" class="btn btn-primary" type="button">Guardar Usuarios y Roles</button>
+          <button id="btn-logout-admin" class="btn btn-outline" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Catálogo de Tipos de Equipo (Editable)</h2><p class="card-sub">Uno por línea. Se mantiene <strong>Otro</strong> para captura manual.</p></div></div>
+        <div class="field"><label for="cfg-equipos-list">Tipos de equipo disponibles</label><textarea id="cfg-equipos-list" class="textarea" rows="6"></textarea></div>
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btn-save-equipos" class="btn btn-primary" type="button">Guardar Catálogo</button>
+          <button id="btn-reset-equipos" class="btn btn-outline" type="button">Restaurar base</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav no-print" aria-label="Navegación principal">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-sec="consultar">Consultar OS</button>
+      <button type="button" class="nav-btn" data-sec="nueva">Nueva OS</button>
+      <button type="button" id="nav-gestion" class="nav-btn hidden" data-sec="gestion">Gestión / Excel</button>
+    </div>
+  </nav>
+
+  <div id="detail-modal" class="modal-backdrop no-print">
+    <div class="modal-card">
+      <div class="modal-head"><div><h3 id="det-title">Orden de Servicio</h3><p id="det-sub">Detalle</p></div><button class="modal-close" type="button" id="close-detail">&times;</button></div>
+      <div class="modal-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <div id="print-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="modal-head no-print">
+        <div><h3>Formato Oficial para Auditoría (Carta • 1 hoja)</h3><p>Citrofrut — Orden de Servicio</p></div>
+        <div style="display:flex; gap:8px;"><button id="btn-do-print" class="btn btn-secondary btn-sm" type="button">Imprimir / PDF</button><button class="modal-close" type="button" id="close-print">&times;</button></div>
+      </div>
+      <div class="modal-body"><div id="print-sheet" class="os-sheet"></div></div>
+    </div>
+  </div>
+
+  <script>
+    const TIPOS_ORDEN = ['Preventivo', 'Correctivo', 'Predictivo'];
+    const AREAS_MANT = ['Mecánica', 'Soldadura', 'Vulcanizado', 'Electricidad Maquinaria', 'Electricidad Industrial', 'Refrigeración y Aire acondicionado', 'Lavado'];
+    const AREAS_OP = ['Coordinación', 'Administración', 'Talento y Cultura', 'Seguridad y Salud', 'Control Fitosanitario', 'Control de Malezas', 'Fertirriego', 'Cosecha', 'Proyectos Especiales', 'Preselección', 'Calidad', 'Mantenimiento'];
+    const ESTATUS_LIST = ['Abierta', 'En espera', 'Ejecutándose', 'En espera de refacción', 'Terminada'];
+    const TIPOS_SERVICIO = ['Aceite', 'Filtro', 'Frenos', 'Hidráulico', 'Inyección', 'Lavado', 'Transmisión', 'Motor', 'Neumático', 'Ponchadura', 'Enfriamiento', 'Rodamiento', 'Balero', 'Soldadura', 'Suspensión', 'Dirección', 'Eléctrico', 'Escape', 'Ventilador', 'Chasis', 'Clutch', 'Torreta', 'Diferencial', 'Transmisión de fuerza', 'Tren de fuerza', 'Estructura', 'Otros'];
+    const DEFAULT_TIPOS_EQUIPO = ['Tractor', 'Retroexcavadora', 'Excavadora', 'Motoconformadora', 'Zanjadora', 'Vibrocompactador', 'Camión Volteo', 'Bulldozer', 'Autobús', 'Camioneta', 'Camión', 'Motocicleta', 'Bicicleta', 'Cuatrimoto', 'Turbina', 'Espolvoreadora', 'Boya Herbicida', 'Aguilón', 'Podadora', 'Desbrozadora', 'Chapoleadora', 'Oficina', 'Vivienda', 'Culebra', 'SITE', 'Módulo', 'Motor eléctrico', 'Bomba centrífuga', 'Tablero eléctrico', 'Báscula', 'Bomba Fertirriego', 'Soplador', 'Compresor', 'Almacén', 'Talleres', 'Cocina', 'Lavandería', 'Pluma de bombeo', 'Carro Portabines', 'Rastra', 'Cultivadora', 'Sembradora', 'Fertilizadora', 'Arado', 'Estancias de descanso', 'Preselección', 'Cuartos fríos', 'Montacargas', 'Mantarraya', 'Remolque', 'Generador', 'Otro'];
+    const STORAGE_KEY = 'citrofrut_os_aguila_v2';
+    const SYNC_QUEUE_KEY = 'citrofrut_os_sync_queue_v1';
+    const DEFAULT_USERS = [
+      { user: 'admin', pass: 'aguila2026', role: 'admin' },
+      { user: 'martha', pass: 'mantto2026', role: 'admin' },
+      { user: 'usuario', pass: 'os2026', role: 'usuario' }
+    ];
+    const DEFAULT_STATE = {
+      fileUrl: 'https://docs.google.com/spreadsheets/d/1vkZev9Bl7B4q7Nz4WOb00mWb6nUhiGudk6clUC8QugE/edit?usp=sharing',
+      syncUrl: 'https://script.google.com/macros/s/AKfycbyK2rTTE4APLUw7W2wSY0IZUj1fEeuKOIXb1ba2BDKzUlsQXa31GH0kO_kXI_gtCGgyRg/exec',
+      lastSyncAt: '',
+      lastD: 2, lastF: 1, tiposEquipo: DEFAULT_TIPOS_EQUIPO.slice(), adminUsers: DEFAULT_USERS.slice(),
+      orders: [
+        { id: 'F-00001', serie: 'F', tipoOrden: 'Correctivo', zona: 'TAM', huerta: 'El Águila', areaMant: 'Vulcanizado', areaOp: 'Control Fitosanitario', tipoEquipo: 'Turbina', equipoEspecificado: '', claveEquipo: 'MT198', horometro: '', operador: 'Magdaleno Guillén', fechaEntrada: '2026-12-17', horaEntrada: '06:30', motivo: 'Ponchadura en neumático trasero.', estatus: 'Terminada', tecnico: 'Carlos Salinas Espinoza', observaciones: 'Parche aplicado y calibrado. Unidad entregada conforme.', tiempoHoras: '1.5', costoEstimado: '450', lugarReparacion: 'TALLER', ubicacionCampo: '', horaReporte: '06:35', horaAtencion: '06:45', tiposServicio: ['Neumático', 'Ponchadura'], hayReq: 'SI', piezas: ['Parche radial #4 / Vale-088', '', '', '', '', '', '', '', '', ''], fechaSalida: '2026-12-17', horaSalida: '08:15', servicioRealizado: 'Desmontaje, vulcanizado en frío, montaje y calibración.', respServicio: 'Carlos Salinas Espinoza', clienteRecibe: 'Magdaleno Guillén', respMant: 'Coordinación de Mantenimiento' }
+      ]
+    };
+
+    let state = loadState();
+    let currentRole = 'usuario';
+    let currentUser = null;
+    let filterSerie = '';
+    let activeKpiFilter = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.orders)) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        if (!Array.isArray(parsed.tiposEquipo) || !parsed.tiposEquipo.length) parsed.tiposEquipo = DEFAULT_TIPOS_EQUIPO.slice();
+        if (!parsed.tiposEquipo.includes('Otro')) parsed.tiposEquipo.push('Otro');
+        parsed.fileUrl = (typeof parsed.fileUrl === 'string' && parsed.fileUrl.trim()) ? parsed.fileUrl : DEFAULT_STATE.fileUrl;
+        parsed.syncUrl = (typeof parsed.syncUrl === 'string' && parsed.syncUrl.trim()) ? parsed.syncUrl : DEFAULT_STATE.syncUrl;
+        parsed.lastSyncAt = typeof parsed.lastSyncAt === 'string' ? parsed.lastSyncAt : '';
+        parsed.adminUsers = (Array.isArray(parsed.adminUsers) && parsed.adminUsers.length ? parsed.adminUsers : DEFAULT_USERS)
+          .map(u => ({ user: u.user, pass: u.pass, role: u.role === 'usuario' ? 'usuario' : 'admin' }));
+        return parsed;
+      } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+    }
+
+    function loadQueue() {
+      try {
+        const raw = localStorage.getItem(SYNC_QUEUE_KEY);
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function saveQueue(q) {
+      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+    }
+
+    function enqueueSync(action, order) {
+      const q = loadQueue();
+      q.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, action, order, createdAt: new Date().toISOString() });
+      saveQueue(q);
+      updateSyncStatusLabel();
+    }
+
+    function updateSyncStatusLabel() {
+      const el = document.getElementById('sync-queue-status');
+      if (!el) return;
+      const q = loadQueue();
+      const last = state.lastSyncAt ? new Date(state.lastSyncAt).toLocaleString('es-MX') : 'nunca';
+      el.textContent = `Pendientes por enviar: ${q.length} • Última sync: ${last}`;
+    }
+
+    async function pushOrderToCloud(action, order) {
+      const url = (state.syncUrl || '').trim();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, order, updatedAt: new Date().toISOString() })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function pullOrdersFromCloud() {
+      const url = (state.syncUrl || '').trim();
+      if (!url) return false;
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=list&t=${Date.now()}`, { method: 'GET' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        const remoteOrders = Array.isArray(data) ? data : (Array.isArray(data.orders) ? data.orders : null);
+        if (!remoteOrders) return false;
+
+        const map = new Map(state.orders.map(o => [o.id, o]));
+        for (const ro of remoteOrders) {
+          if (!ro || !ro.id) continue;
+          const local = map.get(ro.id);
+          map.set(ro.id, local ? { ...local, ...ro } : ro);
+        }
+        state.orders = Array.from(map.values());
+        const maxD = state.orders.filter(o => o.serie === 'D').reduce((m, o) => Math.max(m, parseInt(String(o.id).replace(/\D/g, ''), 10) || 0), 0);
+        const maxF = state.orders.filter(o => o.serie === 'F').reduce((m, o) => Math.max(m, parseInt(String(o.id).replace(/\D/g, ''), 10) || 0), 0);
+        state.lastD = Math.max(Number(state.lastD) || 0, maxD);
+        state.lastF = Math.max(Number(state.lastF) || 0, maxF);
+        state.lastSyncAt = new Date().toISOString();
+        saveState();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function syncCloudNow(silent = false) {
+      const url = (state.syncUrl || '').trim();
+      if (!url) {
+        if (!silent) toast('Configura primero la URL del puente en Gestión / Excel.', true);
+        updateSyncStatusLabel();
+        return;
+      }
+      const queue = loadQueue();
+      const remaining = [];
+      for (const item of queue) {
+        const ok = await pushOrderToCloud(item.action, item.order);
+        if (!ok) remaining.push(item);
+      }
+      saveQueue(remaining);
+      const pulled = await pullOrdersFromCloud();
+      updateSyncStatusLabel();
+      renderOrders();
+      renderGestion();
+      if (!silent) {
+        if (remaining.length === 0 && pulled) toast('Sincronizado con la hoja compartida');
+        else if (remaining.length === 0) toast('Pendientes enviados a la nube');
+        else toast(`Quedaron ${remaining.length} pendientes por revisar conexión`, true);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { toast('No se pudo guardar en localStorage.', true); }
+    }
+
+    function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function fmtFolio(serie, n) { return `${serie}-${String(n).padStart(5, '0')}`; }
+    function getNextFolio(serie) {
+      const n = (serie === 'D' ? Number(state.lastD) : Number(state.lastF)) || 0;
+      const existing = new Set(state.orders.map(o => o.id));
+      let num = n + 1, cand = fmtFolio(serie, num);
+      while (existing.has(cand)) { num += 1; cand = fmtFolio(serie, num); }
+      return { folio: cand, num };
+    }
+    function getTiposEquipo() {
+      const list = Array.isArray(state.tiposEquipo) && state.tiposEquipo.length ? state.tiposEquipo.slice() : DEFAULT_TIPOS_EQUIPO.slice();
+      if (!list.includes('Otro')) list.push('Otro');
+      return list;
+    }
+    function toggleOtroEquipoInput() {
+      const isOtro = document.getElementById('new-tipo-equipo').value === 'Otro';
+      document.getElementById('new-equipo-otro-wrap').classList.toggle('hidden', !isOtro);
+      const inp = document.getElementById('new-equipo-otro');
+      inp.required = isOtro;
+      if (!isOtro) inp.value = '';
+    }
+    function formatEquipoLabel(o) { return (o.tipoEquipo === 'Otro' && o.equipoEspecificado) ? `Otro (${o.equipoEspecificado})` : (o.tipoEquipo || '—'); }
+    function statusClass(st) {
+      if (st === 'En espera') return 'st-espera';
+      if (st === 'Ejecutándose') return 'st-ejecucion';
+      if (st === 'En espera de refacción') return 'st-refaccion';
+      if (st === 'Terminada') return 'st-terminada';
+      return 'st-abierta';
+    }
+    function setSelectOptions(id, items) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    }
+    function setNowDefaults() {
+      const now = new Date();
+      const fEl = document.getElementById('new-fecha-ent'), hEl = document.getElementById('new-hora-ent');
+      if (fEl && !fEl.value) fEl.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      if (hEl && !hEl.value) hEl.value = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    }
+
+    let toastTimer = null;
+    function toast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast show${isError ? ' error' : ''}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function setRole(role) {
+      currentRole = role === 'admin' ? 'admin' : 'usuario';
+      const isAdmin = currentRole === 'admin';
+      const pill = document.getElementById('session-user-pill');
+      if (pill) pill.textContent = currentUser ? `${currentUser.user} (${isAdmin ? 'Responsable / Auxiliar' : 'Solicitante'})` : 'Sin sesión';
+      document.getElementById('nav-gestion').classList.toggle('hidden', !isAdmin);
+      document.getElementById('new-serie-wrap').classList.toggle('hidden', !isAdmin);
+      document.getElementById('search-label').textContent = isAdmin ? 'Buscar' : 'Folio exacto de Orden de Servicio (D- o F-)';
+      const searchInp = document.getElementById('search-q');
+      searchInp.placeholder = isAdmin ? 'Folio (D-00001), equipo (MT019), técnico...' : 'Ej. D-00001 o F-00001';
+      if (!isAdmin) searchInp.value = '';
+      document.getElementById('btn-search-folio').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-status-filter-wrap').classList.toggle('hidden', !isAdmin);
+      document.getElementById('serie-pills').classList.toggle('hidden', !isAdmin);
+      document.getElementById('consultar-role-pill').textContent = isAdmin ? 'Vista: Responsable / Auxiliar (Edición)' : 'Vista: Usuario (Consulta privada por folio)';
+      document.getElementById('consultar-role-pill').className = `serie-badge ${isAdmin ? 'serie-F' : 'serie-D'}`;
+      if (!isAdmin) {
+        document.getElementById('new-serie').value = 'D';
+        if (document.getElementById('sec-gestion').classList.contains('active')) switchSection('consultar');
+      }
+      updateNewFormHeader();
+      renderOrders();
+      renderGestion();
+    }
+
+    function logoutApp() {
+      currentUser = null;
+      activeKpiFilter = '';
+      document.getElementById('form-start-login').reset();
+      document.getElementById('start-login-error').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      setTimeout(() => document.getElementById('start-user').focus(), 50);
+    }
+
+    function updateNewFormHeader() {
+      const serie = currentRole === 'admin' ? document.getElementById('new-serie').value : 'D';
+      const next = getNextFolio(serie).folio;
+      const isDigital = serie === 'D';
+      document.getElementById('new-form-title').textContent = isDigital ? 'Nueva Orden de Servicio Digital' : 'Registrar Orden de Servicio Física';
+      const badge = document.getElementById('new-next-folio');
+      badge.textContent = `Próximo: ${next}`;
+      badge.className = `serie-badge ${isDigital ? 'serie-D' : 'serie-F'}`;
+    }
+
+    function switchSection(sec) {
+      if (sec === 'gestion' && currentRole !== 'admin') sec = 'consultar';
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`sec-${sec}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+      if (sec === 'consultar') renderOrders();
+      if (sec === 'nueva') { setNowDefaults(); updateNewFormHeader(); }
+      if (sec === 'gestion') renderGestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderOrders() {
+      const qRaw = document.getElementById('search-q').value.trim();
+      const list = document.getElementById('orders-list');
+      if (currentRole === 'usuario') {
+        const folioQuery = qRaw.toUpperCase();
+        if (!folioQuery) {
+          list.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:24px;"><div style="font-size:15px; font-weight:800; color:var(--green); margin-bottom:6px;">Consulta privada por folio</div><p class="card-sub">Ingresa el folio exacto de tu orden (<strong>D-</strong> o <strong>F-</strong>) y presiona <strong>Consultar</strong>.</p></div>`;
+          return;
+        }
+        const match = state.orders.find(o => o.id.toUpperCase() === folioQuery);
+        list.innerHTML = match ? renderOrderCardHtml(match) : `<div class="card" style="grid-column:1/-1; text-align:center; padding:22px; border-color:#fecaca; background:#fff5f5;"><div style="font-size:15px; font-weight:800; color:var(--danger);">No se encontró orden con folio ${esc(folioQuery)}</div></div>`;
+        return;
+      }
+      const q = qRaw.toLowerCase(), st = document.getElementById('filter-status').value;
+      const filtered = state.orders.slice().reverse().filter(o => {
+        if (filterSerie && o.serie !== filterSerie) return false;
+        if (st && o.estatus !== st) return false;
+        if (!q) return true;
+        return [o.id, o.claveEquipo, o.tipoEquipo, o.equipoEspecificado, o.estatus, o.tecnico, o.operador, o.areaMant, o.areaOp, o.motivo, o.observaciones].some(v => String(v || '').toLowerCase().includes(q));
+      });
+      list.innerHTML = filtered.length ? filtered.map(renderOrderCardHtml).join('') : `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--slate-light);">No se encontraron órdenes con esos filtros.</div>`;
+    }
+
+    function renderOrderCardHtml(o) {
+      return `
+        <article class="order-card" onclick="openDetail('${esc(o.id)}')">
+          <div class="order-top">
+            <div><span class="folio-tag">${esc(o.id)}</span><span class="serie-badge ${o.serie === 'D' ? 'serie-D' : 'serie-F'}">${o.serie === 'D' ? 'Digital' : 'Física'}</span><div style="font-size:11px; color:var(--slate-light); margin-top:2px;">${esc(o.tipoOrden)} • ${esc(o.fechaEntrada)} ${esc(o.horaEntrada)}</div></div>
+            <span class="status-badge ${statusClass(o.estatus)}">${esc(o.estatus)}</span>
+          </div>
+          <div class="order-meta">
+            <div><span>Equipo / Clave</span><strong>${esc(formatEquipoLabel(o))} • ${esc(o.claveEquipo)}</strong></div>
+            <div><span>Área Mant. / Op.</span><strong>${esc(o.areaMant)} / ${esc(o.areaOp)}</strong></div>
+            <div><span>Técnico asignado</span><strong>${esc(o.tecnico || 'Por asignar')}</strong></div>
+            <div><span>Solicitante</span><strong>${esc(o.operador || '—')}</strong></div>
+          </div>
+          <p class="order-desc"><strong>Falla:</strong> ${esc(o.motivo)}</p>
+          ${o.observaciones ? `<div class="order-obs"><strong>Observación:</strong> ${esc(o.observaciones)}</div>` : ''}
+          <div class="order-footer">
+            <span>${o.tiempoHoras ? `⏱ <strong>${esc(o.tiempoHoras)} hrs</strong>` : ''}${o.tiempoHoras && o.costoEstimado ? ' • ' : ''}${o.costoEstimado ? `💲 <strong>$${esc(o.costoEstimado)} MXN</strong>` : ''}</span>
+            <strong style="color:var(--green);">${currentRole === 'admin' ? 'Editar / Imprimir →' : 'Ver detalle →'}</strong>
+          </div>
+        </article>`;
+    }
+
+    function renderGestion() {
+      document.getElementById('kpi-total').textContent = state.orders.length;
+      document.getElementById('kpi-d').textContent = state.orders.filter(o => o.serie === 'D').length;
+      document.getElementById('kpi-f').textContent = state.orders.filter(o => o.serie === 'F').length;
+      document.getElementById('kpi-term').textContent = state.orders.filter(o => o.estatus === 'Terminada').length;
+      document.getElementById('cfg-file-url').value = state.fileUrl || '';
+      document.getElementById('cfg-sync-url').value = state.syncUrl || '';
+      updateSyncStatusLabel();
+      document.getElementById('sync-last-d').value = state.lastD;
+      document.getElementById('sync-last-f').value = state.lastF;
+      document.getElementById('sync-info-d').textContent = `Siguiente digital: ${getNextFolio('D').folio}`;
+      document.getElementById('sync-info-f').textContent = `Siguiente físico: ${getNextFolio('F').folio}`;
+      document.getElementById('cfg-equipos-list').value = getTiposEquipo().join('\n');
+      document.getElementById('cfg-users-list').value = (state.adminUsers || DEFAULT_USERS).map(u => `${u.user}:${u.pass}:${u.role === 'usuario' ? 'usuario' : 'admin'}`).join('\n');
+      renderKpiList();
+    }
+
+    function renderKpiList() {
+      const card = document.getElementById('kpi-list-card');
+      document.querySelectorAll('.kpi-box.clickable').forEach(b => b.classList.toggle('active', b.dataset.kpi === activeKpiFilter));
+      if (!activeKpiFilter) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+      let list = state.orders.slice().reverse(), title = 'Todas las Órdenes de Servicio';
+      if (activeKpiFilter === 'D') { list = list.filter(o => o.serie === 'D'); title = 'Órdenes Digitales (D-)'; }
+      else if (activeKpiFilter === 'F') { list = list.filter(o => o.serie === 'F'); title = 'Órdenes Físicas (F-)'; }
+      else if (activeKpiFilter === 'term') { list = list.filter(o => o.estatus === 'Terminada'); title = 'Órdenes Terminadas'; }
+      document.getElementById('kpi-list-title').textContent = `${title} (${list.length})`;
+      document.getElementById('kpi-list-body').innerHTML = list.length ? list.map(o => `
+        <tr>
+          <td><strong>${esc(o.id)}</strong></td>
+          <td><span class="status-badge ${statusClass(o.estatus)}">${esc(o.estatus)}</span></td>
+          <td>${esc(formatEquipoLabel(o))} • <strong>${esc(o.claveEquipo)}</strong></td>
+          <td>${esc(o.areaMant)}</td>
+          <td>${esc(o.tecnico || 'Por asignar')}</td>
+          <td>${esc(o.fechaEntrada)}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm" onclick="openDetail('${esc(o.id)}')">Editar</button></td>
+        </tr>`).join('') : `<tr><td colspan="7" style="text-align:center; color:var(--slate-light); padding:14px;">No hay órdenes en esta categoría.</td></tr>`;
+    }
+
+    function openDetail(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('det-title').textContent = `Orden de Servicio ${o.id}`;
+      document.getElementById('det-sub').textContent = `${o.serie === 'D' ? 'Serie Digital' : 'Serie Física'} • ${o.claveEquipo} • ${o.estatus}`;
+      const body = document.getElementById('detail-body');
+      if (currentRole === 'usuario') {
+        body.innerHTML = `<div class="grid grid-2" style="margin-bottom:12px;"><div class="kpi-box"><div class="kpi-label">Estatus actual</div><div style="margin-top:4px;"><span class="status-badge ${statusClass(o.estatus)}">${esc(o.estatus)}</span></div></div><div class="kpi-box"><div class="kpi-label">Técnico que atiende</div><div style="font-weight:800; margin-top:4px;">${esc(o.tecnico || 'Por asignar')}</div></div><div class="kpi-box"><div class="kpi-label">Tiempo de ejecución</div><div style="font-weight:800; margin-top:4px;">${o.tiempoHoras ? esc(o.tiempoHoras) + ' hrs' : 'Pendiente'}</div></div><div class="kpi-box"><div class="kpi-label">Costo estimado</div><div style="font-weight:800; margin-top:4px;">${o.costoEstimado ? '$' + esc(o.costoEstimado) + ' MXN' : 'Pendiente'}</div></div></div><p class="order-desc" style="margin-bottom:10px;"><strong>Motivo / Falla:</strong> ${esc(o.motivo)}</p><div class="order-obs"><strong>Avances / Observaciones:</strong> ${esc(o.observaciones || 'Sin observaciones por el momento.')}</div>`;
+      } else {
+        const tsSet = new Set(o.tiposServicio || []);
+        const piezas = Array.from({ length: 10 }, (_, i) => (o.piezas && o.piezas[i]) ? o.piezas[i] : '');
+        body.innerHTML = `<form id="form-edit-os" class="grid"><div class="grid grid-3" style="background:var(--green-soft); padding:12px; border-radius:10px;"><div class="field"><label for="ed-estatus">Estatus *</label><select id="ed-estatus" class="select">${ESTATUS_LIST.map(s => `<option ${o.estatus===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div><div class="field"><label for="ed-tecnico">Técnico Asignado</label><input id="ed-tecnico" class="input" type="text" value="${esc(o.tecnico)}" /></div><div class="field"><label for="ed-lugar">Lugar</label><select id="ed-lugar" class="select"><option value="TALLER" ${o.lugarReparacion==='TALLER'?'selected':''}>TALLER</option><option value="CAMPO" ${o.lugarReparacion==='CAMPO'?'selected':''}>CAMPO</option></select></div><div class="field"><label for="ed-tiempo">Tiempo (hrs)</label><input id="ed-tiempo" class="input" type="number" step="0.1" min="0" value="${esc(o.tiempoHoras)}" /></div><div class="field"><label for="ed-costo">Costo ($ MXN)</label><input id="ed-costo" class="input" type="number" step="1" min="0" value="${esc(o.costoEstimado)}" /></div><div class="field"><label for="ed-ubicacion">Ubicación campo</label><input id="ed-ubicacion" class="input" type="text" value="${esc(o.ubicacionCampo)}" /></div></div><div class="field"><label for="ed-obs">Avances / Observaciones</label><textarea id="ed-obs" class="textarea" rows="2">${esc(o.observaciones)}</textarea></div><div class="grid grid-4"><div class="field"><label for="ed-hrep">Hora reporte</label><input id="ed-hrep" class="input" type="time" value="${esc(o.horaReporte)}" /></div><div class="field"><label for="ed-hate">Hora atención</label><input id="ed-hate" class="input" type="time" value="${esc(o.horaAtencion)}" /></div><div class="field"><label for="ed-fsal">Fecha salida</label><input id="ed-fsal" class="input" type="date" value="${esc(o.fechaSalida)}" /></div><div class="field"><label for="ed-hsal">Hora salida</label><input id="ed-hsal" class="input" type="time" value="${esc(o.horaSalida)}" /></div></div><div class="field"><label>Tipo de servicio</label><div class="ts-grid">${TIPOS_SERVICIO.map(s => `<label class="ts-item"><input type="checkbox" class="ed-ts" value="${esc(s)}" ${tsSet.has(s)?'checked':''} /><span>${esc(s)}</span></label>`).join('')}</div></div><div class="field"><label for="ed-hayreq">¿Requisición/almacén?</label><select id="ed-hayreq" class="select" style="max-width:160px; margin-bottom:8px;"><option value="NO" ${o.hayReq!=='SI'?'selected':''}>NO</option><option value="SI" ${o.hayReq==='SI'?'selected':''}>SI</option></select><div class="grid grid-2">${piezas.map((p, i) => `<input type="text" class="input ed-pieza" value="${esc(p)}" placeholder="${i+1}- Pieza / Req." style="padding:8px 10px; font-size:12px;" />`).join('')}</div></div><div class="field"><label for="ed-serv">Servicio realizado</label><textarea id="ed-serv" class="textarea" rows="2">${esc(o.servicioRealizado)}</textarea></div><div class="grid grid-3"><div class="field"><label for="ed-resp">Resp. servicio</label><input id="ed-resp" class="input" type="text" value="${esc(o.respServicio)}" /></div><div class="field"><label for="ed-cli">Recibe conforme</label><input id="ed-cli" class="input" type="text" value="${esc(o.clienteRecibe)}" /></div><div class="field"><label for="ed-rmant">Resp. Mantto.</label><input id="ed-rmant" class="input" type="text" value="${esc(o.respMant)}" /></div></div><div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; padding-top:10px; border-top:1px solid #edf1ef;"><button type="button" class="btn btn-slate" onclick="openPrint('${esc(o.id)}')">Imprimir Formato</button><button type="submit" class="btn btn-primary">Guardar Actualización</button></div></form>`;
+        document.getElementById('form-edit-os').addEventListener('submit', e => {
+          e.preventDefault();
+          const idx = state.orders.findIndex(x => x.id === o.id);
+          if (idx < 0) return;
+          state.orders[idx] = { ...state.orders[idx], estatus: document.getElementById('ed-estatus').value, tecnico: document.getElementById('ed-tecnico').value.trim(), lugarReparacion: document.getElementById('ed-lugar').value, tiempoHoras: document.getElementById('ed-tiempo').value.trim(), costoEstimado: document.getElementById('ed-costo').value.trim(), ubicacionCampo: document.getElementById('ed-ubicacion').value.trim(), observaciones: document.getElementById('ed-obs').value.trim(), horaReporte: document.getElementById('ed-hrep').value, horaAtencion: document.getElementById('ed-hate').value, fechaSalida: document.getElementById('ed-fsal').value, horaSalida: document.getElementById('ed-hsal').value, tiposServicio: Array.from(document.querySelectorAll('.ed-ts:checked')).map(c => c.value), hayReq: document.getElementById('ed-hayreq').value, piezas: Array.from(document.querySelectorAll('.ed-pieza')).map(i => i.value.trim()), servicioRealizado: document.getElementById('ed-serv').value.trim(), respServicio: document.getElementById('ed-resp').value.trim(), clienteRecibe: document.getElementById('ed-cli').value.trim(), respMant: document.getElementById('ed-rmant').value.trim() };
+          saveState();
+          const updated = state.orders[idx];
+          pushOrderToCloud('update', updated).then(ok => {
+            if (!ok) enqueueSync('update', updated);
+            else { state.lastSyncAt = new Date().toISOString(); saveState(); updateSyncStatusLabel(); }
+          });
+          document.getElementById('detail-modal').classList.remove('open'); renderOrders(); renderGestion(); toast(`Orden ${o.id} actualizada`);
+        });
+      }
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function openPrint(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      const box = checked => `<span class="os-box">${checked ? 'X' : '&nbsp;'}</span>`;
+      const tsSet = new Set(o.tiposServicio || []);
+      const piezas = Array.from({ length: 10 }, (_, i) => (o.piezas && o.piezas[i]) ? o.piezas[i] : '');
+      document.getElementById('print-sheet').innerHTML = `<table class="os-table"><tr><td class="os-cell" style="width:28%; text-align:center; vertical-align:middle;"><strong style="font-size:13px;">CITROFRUT</strong><br/><span style="font-size:8px;">Mantenimiento Agrícola</span></td><td class="os-cell" style="width:44%; text-align:center; vertical-align:middle;"><strong style="font-size:12px;">ORDEN DE SERVICIO</strong><br/><span>Huerta ${esc(o.huerta)} • Zona ${esc(o.zona)}</span></td><td class="os-cell" style="width:28%; text-align:center; vertical-align:middle;"><strong>FOLIO: ${esc(o.id)}</strong><br/><span>Serie: ${o.serie === 'D' ? 'Digital (D-)' : 'Física (F-)'}</span></td></tr></table><table class="os-table"><tr><td class="os-cell" style="width:33%;"><strong>Tipo de orden:</strong> ${esc(o.tipoOrden)}</td><td class="os-cell" style="width:33%;"><strong>Área Mantto.:</strong> ${esc(o.areaMant)}</td><td class="os-cell" style="width:34%;"><strong>Área Operativa:</strong> ${esc(o.areaOp)}</td></tr><tr><td class="os-cell"><strong>Equipo:</strong> ${esc(formatEquipoLabel(o))}</td><td class="os-cell"><strong>Clave Equipo:</strong> ${esc(o.claveEquipo)}</td><td class="os-cell"><strong>Horómetro:</strong> ${esc(o.horometro || '—')}</td></tr><tr><td class="os-cell"><strong>Operador / Solicitante:</strong> ${esc(o.operador)}</td><td class="os-cell"><strong>Entrada:</strong> ${esc(o.fechaEntrada)} ${esc(o.horaEntrada)}</td><td class="os-cell"><strong>Salida:</strong> ${esc(o.fechaSalida || '—')} ${esc(o.horaSalida || '')}</td></tr><tr><td class="os-cell" colspan="3"><strong>Lugar:</strong> ${box(o.lugarReparacion === 'TALLER')} TALLER &nbsp;&nbsp; ${box(o.lugarReparacion === 'CAMPO')} CAMPO ${o.ubicacionCampo ? `(${esc(o.ubicacionCampo)})` : ''} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Hora reporte:</strong> ${esc(o.horaReporte || '—')} &nbsp;&nbsp; <strong>Hora atención:</strong> ${esc(o.horaAtencion || '—')}</td></tr><tr><td class="os-cell" colspan="3"><strong>Motivo / Falla reportada:</strong> ${esc(o.motivo)}</td></tr><tr><td class="os-cell" colspan="3"><strong>Tipo de servicio:</strong><br/><div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:3px;">${TIPOS_SERVICIO.map(s => `<div>${box(tsSet.has(s))} ${esc(s)}</div>`).join('')}</div></td></tr><tr><td class="os-cell" colspan="3"><strong>Requisición / Almacén:</strong> ${box(o.hayReq === 'SI')} SI &nbsp;&nbsp; ${box(o.hayReq !== 'SI')} NO<div style="display:grid; grid-template-columns:repeat(2,1fr); gap:2px 8px; margin-top:3px;">${piezas.map((p, i) => `<div style="border-bottom:1px solid #999; min-height:13px;">${i+1}- ${esc(p)}</div>`).join('')}</div></td></tr><tr><td class="os-cell" colspan="3"><strong>Servicio realizado:</strong> ${esc(o.servicioRealizado || o.observaciones || '—')}</td></tr><tr><td class="os-cell"><strong>Estatus:</strong> ${esc(o.estatus)}</td><td class="os-cell"><strong>Tiempo (hrs):</strong> ${esc(o.tiempoHoras || '—')}</td><td class="os-cell"><strong>Costo estimado:</strong> ${o.costoEstimado ? '$' + esc(o.costoEstimado) + ' MXN' : '—'}</td></tr></table><table class="os-table" style="margin-top:8px;"><tr><td class="os-cell" style="width:33.3%; text-align:center; padding-top:26px;"><div style="border-top:1px solid #000; padding-top:2px;"><strong>${esc(o.respServicio || 'Responsable de Servicio')}</strong><br/>Nombre y Firma</div></td><td class="os-cell" style="width:33.3%; text-align:center; padding-top:26px;"><div style="border-top:1px solid #000; padding-top:2px;"><strong>${esc(o.clienteRecibe || 'Cliente / Recibe Conforme')}</strong><br/>Nombre y Firma</div></td><td class="os-cell" style="width:33.4%; text-align:center; padding-top:26px;"><div style="border-top:1px solid #000; padding-top:2px;"><strong>${esc(o.respMant || 'Resp. de Mantenimiento')}</strong><br/>Nombre y Firma</div></td></tr></table>`;
+      document.getElementById('detail-modal').classList.remove('open');
+      document.getElementById('print-modal').classList.add('open');
+    }
+
+    function submitStartLogin() {
+      const errEl = document.getElementById('start-login-error');
+      const u = (document.getElementById('start-user').value || '').trim().toLowerCase();
+      const p = (document.getElementById('start-pass').value || '').trim();
+      if (!u || !p) { errEl.textContent = 'Escribe tu usuario y contraseña.'; errEl.classList.remove('hidden'); return; }
+      const pool = (Array.isArray(state.adminUsers) && state.adminUsers.length) ? state.adminUsers : DEFAULT_USERS;
+      let found = pool.find(x => String(x.user || '').trim().toLowerCase() === u && String(x.pass || '') === p);
+      if (!found) found = DEFAULT_USERS.find(x => String(x.user || '').trim().toLowerCase() === u && String(x.pass || '') === p);
+      if (!found) { errEl.textContent = 'Usuario o contraseña incorrectos.'; errEl.classList.remove('hidden'); toast('Usuario o contraseña incorrectos', true); return; }
+      errEl.classList.add('hidden');
+      currentUser = { user: found.user, role: found.role === 'usuario' ? 'usuario' : 'admin' };
+      document.getElementById('auth-screen').classList.add('hidden');
+      setRole(currentUser.role);
+      switchSection('consultar');
+      syncCloudNow(true);
+      toast(`Bienvenido, ${found.user}`);
+    }
+
+    document.getElementById('form-start-login').addEventListener('submit', e => { e.preventDefault(); submitStartLogin(); });
+    document.getElementById('btn-top-logout').addEventListener('click', () => { logoutApp(); toast('Sesión cerrada'); });
+    document.getElementById('btn-logout-admin').addEventListener('click', () => { logoutApp(); toast('Sesión cerrada'); });
+
+    document.querySelectorAll('.kpi-box.clickable').forEach(box => box.addEventListener('click', () => { activeKpiFilter = activeKpiFilter === box.dataset.kpi ? '' : box.dataset.kpi; renderKpiList(); }));
+    document.getElementById('btn-close-kpi-list').addEventListener('click', () => { activeKpiFilter = ''; renderKpiList(); });
+
+    document.getElementById('btn-save-users').addEventListener('click', () => {
+      const lines = document.getElementById('cfg-users-list').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const parts = line.split(':');
+        if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
+          parsed.push({ user: parts[0].trim(), pass: parts[1].trim(), role: (parts[2] || 'admin').trim().toLowerCase() === 'usuario' ? 'usuario' : 'admin' });
+        }
+      }
+      if (!parsed.length) { toast('Debe haber al menos un usuario válido (usuario:contraseña:rol).', true); return; }
+      state.adminUsers = parsed; saveState(); toast('Usuarios y roles actualizados');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.sec)));
+    document.getElementById('new-serie').addEventListener('change', updateNewFormHeader);
+    document.getElementById('new-tipo-equipo').addEventListener('change', toggleOtroEquipoInput);
+    document.getElementById('search-q').addEventListener('input', () => { if (currentRole === 'admin') renderOrders(); });
+    document.getElementById('search-q').addEventListener('keydown', e => { if (e.key === 'Enter' && currentRole === 'usuario') { e.preventDefault(); renderOrders(); } });
+    document.getElementById('btn-search-folio').addEventListener('click', renderOrders);
+    document.getElementById('filter-status').addEventListener('change', renderOrders);
+    document.querySelectorAll('#serie-pills .pill').forEach(p => p.addEventListener('click', () => { document.querySelectorAll('#serie-pills .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); filterSerie = p.dataset.serie; renderOrders(); }));
+
+    document.getElementById('form-new-os').addEventListener('submit', e => {
+      e.preventDefault();
+      const serie = currentRole === 'admin' ? document.getElementById('new-serie').value : 'D';
+      const { folio, num } = getNextFolio(serie);
+      const tipoEquipo = document.getElementById('new-tipo-equipo').value;
+      const equipoEspecificado = tipoEquipo === 'Otro' ? document.getElementById('new-equipo-otro').value.trim() : '';
+      if (tipoEquipo === 'Otro' && !equipoEspecificado) { toast('Especifica el equipo cuando elijas "Otro".', true); return; }
+      const newOrder = { id: folio, serie, tipoOrden: document.getElementById('new-tipo-orden').value, zona: document.getElementById('new-zona').value.trim() || 'TAM', huerta: 'El Águila', areaMant: document.getElementById('new-area-mant').value, areaOp: document.getElementById('new-area-op').value, tipoEquipo, equipoEspecificado, claveEquipo: document.getElementById('new-clave-equipo').value.trim().toUpperCase(), horometro: document.getElementById('new-horometro').value.trim(), operador: document.getElementById('new-operador').value.trim(), fechaEntrada: document.getElementById('new-fecha-ent').value, horaEntrada: document.getElementById('new-hora-ent').value, motivo: document.getElementById('new-motivo').value.trim(), estatus: 'Abierta', tecnico: 'Por asignar', observaciones: 'Solicitud registrada. Pendiente de atención en taller.', tiempoHoras: '', costoEstimado: '', lugarReparacion: 'TALLER', ubicacionCampo: '', horaReporte: document.getElementById('new-hora-ent').value, horaAtencion: '', tiposServicio: [], hayReq: 'NO', piezas: Array(10).fill(''), fechaSalida: '', horaSalida: '', servicioRealizado: '', respServicio: '', clienteRecibe: '', respMant: '' };
+      if (serie === 'D') state.lastD = num; else state.lastF = num;
+      state.orders.push(newOrder); saveState(); e.target.reset(); document.getElementById('new-serie').value = 'D'; document.getElementById('new-zona').value = 'TAM'; document.getElementById('new-huerta').value = 'El Águila'; toggleOtroEquipoInput(); setNowDefaults(); updateNewFormHeader();
+      pushOrderToCloud('create', newOrder).then(ok => {
+        if (!ok) enqueueSync('create', newOrder);
+        else { state.lastSyncAt = new Date().toISOString(); saveState(); updateSyncStatusLabel(); }
+      });
+      if (currentRole === 'usuario') document.getElementById('search-q').value = folio;
+      renderOrders(); toast(`Orden creada con folio ${folio}`); switchSection('consultar');
+    });
+
+    document.getElementById('btn-clear-new').addEventListener('click', () => { document.getElementById('form-new-os').reset(); document.getElementById('new-zona').value = 'TAM'; document.getElementById('new-huerta').value = 'El Águila'; toggleOtroEquipoInput(); setNowDefaults(); });
+    document.getElementById('btn-save-url').addEventListener('click', () => { state.fileUrl = document.getElementById('cfg-file-url').value.trim(); saveState(); toast('Enlace guardado'); });
+    document.getElementById('btn-open-file').addEventListener('click', () => { const url = (document.getElementById('cfg-file-url').value.trim() || state.fileUrl || '').trim(); if (!url) { toast('Primero pega y guarda el enlace de tu archivo.', true); return; } window.open(url, '_blank', 'noopener,noreferrer'); });
+    document.getElementById('btn-save-sync-url').addEventListener('click', () => { state.syncUrl = document.getElementById('cfg-sync-url').value.trim(); saveState(); updateSyncStatusLabel(); toast('Puente en la nube guardado'); });
+    document.getElementById('btn-sync-now').addEventListener('click', () => { state.syncUrl = document.getElementById('cfg-sync-url').value.trim(); saveState(); syncCloudNow(false); });
+    window.addEventListener('online', () => { syncCloudNow(true); });
+    document.getElementById('btn-sync-folios').addEventListener('click', () => { state.lastD = Math.max(0, parseInt(document.getElementById('sync-last-d').value, 10) || 0); state.lastF = Math.max(0, parseInt(document.getElementById('sync-last-f').value, 10) || 0); saveState(); renderGestion(); updateNewFormHeader(); toast('Folios sincronizados'); });
+    document.getElementById('btn-save-equipos').addEventListener('click', () => { const lines = document.getElementById('cfg-equipos-list').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean); const unique = Array.from(new Set(lines.filter(x => x.toLowerCase() !== 'otro'))); unique.push('Otro'); state.tiposEquipo = unique; saveState(); setSelectOptions('new-tipo-equipo', getTiposEquipo()); toggleOtroEquipoInput(); renderGestion(); toast('Catálogo de equipos actualizado'); });
+    document.getElementById('btn-reset-equipos').addEventListener('click', () => { state.tiposEquipo = DEFAULT_TIPOS_EQUIPO.slice(); saveState(); setSelectOptions('new-tipo-equipo', getTiposEquipo()); toggleOtroEquipoInput(); renderGestion(); toast('Catálogo base restaurado'); });
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const headers = ['Folio','Serie','Estatus','Tipo_Orden','Zona','Huerta','Area_Mantenimiento','Area_Operativa','Tipo_Equipo','Equipo_Especificado','Clave_Equipo','Horometro','Operador','Fecha_Entrada','Hora_Entrada','Motivo','Tecnico','Observaciones','Tiempo_Horas','Costo_MXN'];
+      const cell = v => `"${String(v ?? '').replace(/\r?\n/g, ' ').replace(/"/g, '""')}"`;
+      const rows = state.orders.map(o => [o.id, o.serie, o.estatus, o.tipoOrden, o.zona, o.huerta, o.areaMant, o.areaOp, o.tipoEquipo, o.equipoEspecificado || '', o.claveEquipo, o.horometro, o.operador, o.fechaEntrada, o.horaEntrada, o.motivo, o.tecnico, o.observaciones, o.tiempoHoras, o.costoEstimado].map(cell).join(';'));
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `Citrofrut_Ordenes_Servicio_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); toast('CSV para Excel (;) descargado');
+    });
+    document.getElementById('btn-reset-demo').addEventListener('click', () => { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderOrders(); renderGestion(); updateNewFormHeader(); toast('Datos de ejemplo restaurados'); });
+    document.getElementById('close-detail').addEventListener('click', () => document.getElementById('detail-modal').classList.remove('open'));
+    document.getElementById('close-print').addEventListener('click', () => document.getElementById('print-modal').classList.remove('open'));
+    document.getElementById('btn-do-print').addEventListener('click', () => window.print());
+
+    window.addEventListener('load', () => {
+      setSelectOptions('new-tipo-orden', TIPOS_ORDEN);
+      setSelectOptions('new-area-mant', AREAS_MANT);
+      setSelectOptions('new-area-op', AREAS_OP);
+      setSelectOptions('new-tipo-equipo', getTiposEquipo());
+      toggleOtroEquipoInput();
+      setNowDefaults();
+      setRole('usuario');
+      updateSyncStatusLabel();
+      setTimeout(() => document.getElementById('start-user').focus(), 80);
+    });
+  </script>
+</body>
+</html>
